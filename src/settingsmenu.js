@@ -98,7 +98,8 @@ function render() {
     group(
       'Look',
       section('Lighting', choices(LIGHT_QUALITY, s.lights, (v) => (setSetting('lights', v), render()))),
-      toggle('Day & night follows your clock', s.dayNight, (v) => setSetting('dayNight', v)),
+      toggle('Always daytime', !s.dayNight, (v) => setSetting('dayNight', !v)), // (off: day and night follow your clock)
+      toggle('No snow', !s.snow, (v) => setSetting('snow', !v)), // (winter outside looks like summer)
       section('Text size', choices({ normal: 'Normal', large: 'Large' }, s.text, (v) => (setSetting('text', v), render()))),
       toggle('Reduce motion', s.reduceMotion, (v) => setSetting('reduceMotion', v)),
     ),
