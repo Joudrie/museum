@@ -12,7 +12,7 @@ import { showTalk, hideTalk, talking } from './talk.js';
 import { chatOpen } from './dialogue.js';
 import { iconSvg } from './icons.js';
 import { sfx, setTrack, setAmbience } from './music.js';
-import { Weather, weatherToday, season, holiday, stormRumble } from './weather.js';
+import { Weather, weatherToday, outdoorSeason, holiday, stormRumble } from './weather.js';
 import { ambientAt, overcast, makeTextures as lightTextures } from './lighting.js';
 import { Critters } from './critters.js';
 import { Ambient } from './ambient.js';
@@ -162,7 +162,7 @@ export class IslandScene extends Phaser.Scene {
     setTrack('none');
     const climate = expeditionOf(this.mapId)?.climate; // an expedition island has its own weather
     this.weatherKind = climate?.weather || weatherToday();
-    this.season = climate?.season || season();
+    this.season = climate?.season || outdoorSeason();
     const h = hourNow();
     const calls = h < 5.5 || h >= 20.5 ? ['crickets'] : this.weatherKind === 'clear' || this.weatherKind === 'leaves' || this.weatherKind === 'petals' ? ['birds'] : [];
     setAmbience(this.weatherKind === 'rain' ? ['waves', 'rain'] : ['waves', ...calls]);

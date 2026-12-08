@@ -1,4 +1,5 @@
 import { sfx } from './music.js';
+import { settings } from './settings.js';
 // Seasons and weather outside. The season follows the real calendar; the
 // weather is picked per day (the same all day). ?weather=rain|snow|leaves|petals|clear
 // pins it for testing (and ?season=winter|spring|summer|autumn the season).
@@ -12,6 +13,13 @@ export function season(date = new Date()) {
   if (pinned) return pinned[1];
   const m = date.getMonth();
   return m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn';
+}
+
+// The season the islands look like. With "No snow" (Settings) winter looks like summer outside: green grass,
+// no snow on the ground or the trees. (The real season still decides what's in the shop.)
+export function outdoorSeason(date = new Date()) {
+  const s = season(date);
+  return s === 'winter' && !settings().snow && !/[?&]season=/.test(location.search) ? 'summer' : s;
 }
 
 // A holiday on the real calendar, or null. ?holiday=halloween|winter pins it for testing.
@@ -33,7 +41,7 @@ export function weatherToday(date = new Date()) {
   const s = season(date);
   const day = Math.floor(date.getTime() / 86400000);
   const r = Math.abs(Math.sin(day * 12.9898) * 43758.5453) % 1;
-  if (s === 'winter') return r < 0.55 ? 'snow' : 'clear';
+  if (s === 'winter') return r < 0.55 && settings().snow ? 'snow' : 'clear'; // ("No snow" in Settings: winter days are clear)
   if (r < 0.22) return 'rain';
   return s === 'autumn' ? 'leaves' : s === 'spring' ? 'petals' : 'clear';
 }
